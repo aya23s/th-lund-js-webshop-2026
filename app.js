@@ -29,6 +29,9 @@ function displayProducts(productList) {
     productList.forEach(product => {
         const productCard = document.createElement("div");
 
+        // viktigt för att css för product-card she fungera.
+        productCard.classList.add("product-card");
+
         productCard.innerHTML = `
             <img src="${product.thumbnail}" alt="${product.title}">
             <h2>${product.title}</h2>
@@ -39,5 +42,25 @@ function displayProducts(productList) {
         productsContainer.appendChild(productCard);
     });
 }
+
+// catagory feature:
+function filterProducts(category) {
+    if (category === "all") {
+        displayProducts(products);
+    }
+    else {
+        const filteredProducts = products.filter(product => {
+            return product.category === category;
+        });
+
+        displayProducts(filteredProducts);
+    }
+}
+
+const categoryFilter = document.getElementById("category-filter");
+
+categoryFilter.addEventListener("change", () => {
+    filterProducts(categoryFilter.value);
+});
 
 fetchProducts();

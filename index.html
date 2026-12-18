@@ -3,14 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
     <title>Webshop</title>
 </head>
 
 <body>
     <h1>My Webshop</h1>
+
+    <label for="category-filter">Category:</label>
+
+    <select id="category-filter">
+        <option value="all">All products</option>
+        <option value="beauty">Beauty</option>
+        <option value="fragrances">Fragrances</option>
+        <option value="furniture">Furniture</option>
+        <option value="groceries">Groceries</option>
+    </select>
+
     <div id="products"></div>
 </body>
-
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
 </html>
