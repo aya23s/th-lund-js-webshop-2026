@@ -43,23 +43,39 @@ function displayProducts(productList) {
     });
 }
 
-// catagory feature:
+// catagory features:
 function filterProducts(category) {
-    if (category === "all") {
-        displayProducts(products);
-    }
-    else {
-        const filteredProducts = products.filter(product => {
+    let filteredProducts = [...products];
+
+    if (category !== "all") {
+        filteredProducts = filteredProducts.filter(product => {
             return product.category === category;
         });
-
-        displayProducts(filteredProducts);
     }
-}
+
+    const sortValue = sortFilter.value;
+
+    if (sortValue === "price-asc") {
+        filteredProducts.sort((a, b) => a.price - b.price);
+    } else if (sortValue === "price-desc") {
+        filteredProducts.sort((a, b) => b.price - a.price);
+    } else if (sortValue === "title-asc") {
+        filteredProducts.sort((a, b) => a.title.localeCompare(b.title, "sv"));
+    } else if (sortValue === "title-desc") {
+        filteredProducts.sort((a, b) => b.title.localeCompare(a.title, "sv"));
+    }
+
+    displayProducts(filteredProducts);
+}   
 
 const categoryFilter = document.getElementById("category-filter");
+const sortFilter = document.getElementById("sort-filter");
 
 categoryFilter.addEventListener("change", () => {
+    filterProducts(categoryFilter.value);
+});
+
+sortFilter.addEventListener("change", () => {
     filterProducts(categoryFilter.value);
 });
 
