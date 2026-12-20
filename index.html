@@ -11,8 +11,13 @@
 <body>
     <h1>My Webshop</h1>
 
+    <button id="open-filters">Filters</button>
     <button id="open-cart">Cart</button>
 
+<aside id="filter-panel">
+    <button id="close-filters">×</button>
+    <h2>Filters</h2>
+    
     <label for="category-filter">Category:</label>
 
     <select id="category-filter">
@@ -32,6 +37,7 @@
         <option value="title-asc">Title A-Z</option>
         <option value="title-desc">Title Z-A</option>
     </select>
+</aside>
 
     <div id="products"></div>
 

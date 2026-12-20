@@ -37,8 +37,10 @@ function displayProducts(productList) {
             <img src="${product.thumbnail}" alt="${product.title}">
             <h2>${product.title}</h2>
             <p>Category: ${product.category}</p>
-            <p>Price: $${product.price}</p>
-            <button class="add-to-cart">Add to cart</button>
+            <div class="product-bottom">
+                <button class="add-to-cart">Add to cart</button>
+                <p class="product-price">$${product.price}</p>
+            </div>
         `;
 
         productsContainer.appendChild(productCard);
@@ -67,7 +69,7 @@ function filterProducts(category) {
         filteredProducts.sort((a, b) => b.title.localeCompare(a.title, "sv"));
     }
 
-        displayProducts(filteredProducts);
+    displayProducts(filteredProducts);
 }
 
 function openCart() {
@@ -76,6 +78,22 @@ function openCart() {
 
 function closeCart() {
     cartPanel.classList.remove("open");
+}
+
+function openCart() {
+    cartPanel.classList.add("open");
+}
+
+function closeCart() {
+    cartPanel.classList.remove("open");
+}
+
+function openFilters() {
+    filterPanel.classList.add("open");
+}
+
+function closeFilters() {
+    filterPanel.classList.remove("open");
 }
 
 const categoryFilter = document.getElementById("category-filter");
@@ -87,6 +105,11 @@ const cartPanel = document.getElementById("cart");
 const openCartButton = document.getElementById("open-cart");
 const closeCartButton = document.getElementById("close-cart");
 
+// filter här:
+const filterPanel = document.getElementById("filter-panel");
+const openFiltersButton = document.getElementById("open-filters");
+const closeFiltersButton = document.getElementById("close-filters");
+
 categoryFilter.addEventListener("change", () => {
     filterProducts(categoryFilter.value);
 });
@@ -97,5 +120,11 @@ sortFilter.addEventListener("change", () => {
 
 openCartButton.addEventListener("click", openCart);
 closeCartButton.addEventListener("click", closeCart);
+
+openCartButton.addEventListener("click", openCart);
+closeCartButton.addEventListener("click", closeCart);
+
+openFiltersButton.addEventListener("click", openFilters);
+closeFiltersButton.addEventListener("click", closeFilters);
 
 fetchProducts();
