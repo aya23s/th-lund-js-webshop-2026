@@ -1,6 +1,7 @@
 const API_URL = "https://dummyjson.com/products";
 
 let products = [];
+let cart = [];
 
 async function fetchProducts() {
     try {
@@ -37,6 +38,7 @@ function displayProducts(productList) {
             <h2>${product.title}</h2>
             <p>Category: ${product.category}</p>
             <p>Price: $${product.price}</p>
+            <button class="add-to-cart">Add to cart</button>
         `;
 
         productsContainer.appendChild(productCard);
@@ -65,11 +67,25 @@ function filterProducts(category) {
         filteredProducts.sort((a, b) => b.title.localeCompare(a.title, "sv"));
     }
 
-    displayProducts(filteredProducts);
-}   
+        displayProducts(filteredProducts);
+}
+
+function openCart() {
+    cartPanel.classList.add("open");
+}
+
+function closeCart() {
+    cartPanel.classList.remove("open");
+}
 
 const categoryFilter = document.getElementById("category-filter");
 const sortFilter = document.getElementById("sort-filter");
+
+
+// shopping cart här:
+const cartPanel = document.getElementById("cart");
+const openCartButton = document.getElementById("open-cart");
+const closeCartButton = document.getElementById("close-cart");
 
 categoryFilter.addEventListener("change", () => {
     filterProducts(categoryFilter.value);
@@ -78,5 +94,8 @@ categoryFilter.addEventListener("change", () => {
 sortFilter.addEventListener("change", () => {
     filterProducts(categoryFilter.value);
 });
+
+openCartButton.addEventListener("click", openCart);
+closeCartButton.addEventListener("click", closeCart);
 
 fetchProducts();
