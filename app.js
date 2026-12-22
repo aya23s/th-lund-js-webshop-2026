@@ -152,8 +152,20 @@ function displayCart() {
 
         cartItems.appendChild(cartItem);
     });
-    
+
     calculateTotal();
+}
+
+function placeOrder() {
+    if (cart.length === 0) {
+        alert("Your shopping cart is empty.");
+        return;
+    }
+
+    alert("Thank you for your order! <3");
+
+    cart = [];
+    displayCart();
 }
 
 function increaseQuantity(id) {
@@ -215,6 +227,7 @@ const sortFilter = document.getElementById("sort-filter");
 const cartPanel = document.getElementById("cart");
 const openCartButton = document.getElementById("open-cart");
 const closeCartButton = document.getElementById("close-cart");
+const orderButton = document.getElementById("order-button");
 
 // filter här:
 const filterPanel = document.getElementById("filter-panel");
@@ -231,6 +244,7 @@ sortFilter.addEventListener("change", () => {
 
 openCartButton.addEventListener("click", openCart);
 closeCartButton.addEventListener("click", closeCart);
+orderButton.addEventListener("click", placeOrder);
 
 openFiltersButton.addEventListener("click", openFilters);
 closeFiltersButton.addEventListener("click", closeFilters);
