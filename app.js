@@ -122,8 +122,15 @@ function displayCart() {
         increaseButton.addEventListener("click", () => {
             increaseQuantity(item.id);
         });
-        cartItems.appendChild(cartItem);
+
+        const decreaseButton = cartItem.querySelector(".decrease-quantity");
+
+        decreaseButton.addEventListener("click", () => {
+            decreaseQuantity(item.id);
         });
+
+        cartItems.appendChild(cartItem);
+    });
 }
 
 function increaseQuantity(id) {
@@ -131,6 +138,15 @@ function increaseQuantity(id) {
 
     if (item) {
         item.quantity++;
+        displayCart();
+    }
+}
+
+function decreaseQuantity(id) {
+    const item = cart.find(item => item.id === id);
+
+    if (item && item.quantity > 1) {
+        item.quantity--;
         displayCart();
     }
 }
