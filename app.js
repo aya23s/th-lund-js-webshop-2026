@@ -88,6 +88,7 @@ function addToCart(product) {
             id: product.id,
             title: product.title,
             price: product.price,
+            thumbnail: product.thumbnail,
             quantity: 1
         });
     }
@@ -101,14 +102,28 @@ function displayCart() {
 
     cartItems.innerHTML = "";
 
+    if (cart.length === 0) {
+        cartItems.innerHTML = `
+            <div class="empty-cart">
+                <span>🛒</span>
+                <p>Your shopping cart is empty.</p>
+            </div>
+        `;
+}
+
     cart.forEach(item => {
         const cartItem = document.createElement("div");
 
         cartItem.classList.add("cart-item");
 
         cartItem.innerHTML = `
-            <h3>${item.title}</h3>
-            <p>Price: $${item.price}</p>
+            <div class="cart-product">
+                <img src="${item.thumbnail}" alt="${item.title}">
+                <div>
+                    <h3>${item.title}</h3>
+                    <p>Price: $${item.price}</p>
+                </div>
+            </div>
 
             <div class="cart-controls">
             <button class="decrease-quantity">-</button>
@@ -127,6 +142,12 @@ function displayCart() {
 
         decreaseButton.addEventListener("click", () => {
             decreaseQuantity(item.id);
+        });
+
+        const removeButton = cartItem.querySelector(".remove-item");
+
+        removeButton.addEventListener("click", () => {
+            removeFromCart(item.id);
         });
 
         cartItems.appendChild(cartItem);
@@ -151,7 +172,14 @@ function decreaseQuantity(id) {
     }
 }
 
+function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== id);
+
+    displayCart();
+}
+
 function openCart() {
+    displayCart();
     cartPanel.classList.add("open");
 }
 
