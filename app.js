@@ -109,11 +109,30 @@ function displayCart() {
         cartItem.innerHTML = `
             <h3>${item.title}</h3>
             <p>Price: $${item.price}</p>
-            <p>Quantity: ${item.quantity}</p>
-        `;
 
+            <div class="cart-controls">
+            <button class="decrease-quantity">-</button>
+            <span>${item.quantity}</span>
+            <button class="increase-quantity">+</button>
+            <button class="remove-item">Remove</button>
+        </div>
+    `;
+        const increaseButton = cartItem.querySelector(".increase-quantity");
+
+        increaseButton.addEventListener("click", () => {
+            increaseQuantity(item.id);
+        });
         cartItems.appendChild(cartItem);
-    });
+        });
+}
+
+function increaseQuantity(id) {
+    const item = cart.find(item => item.id === id);
+
+    if (item) {
+        item.quantity++;
+        displayCart();
+    }
 }
 
 function openCart() {
