@@ -152,6 +152,8 @@ function displayCart() {
 
         cartItems.appendChild(cartItem);
     });
+    
+    calculateTotal();
 }
 
 function increaseQuantity(id) {
@@ -176,6 +178,16 @@ function removeFromCart(id) {
     cart = cart.filter(item => item.id !== id);
 
     displayCart();
+}
+
+function calculateTotal() {
+    let total = 0;
+
+    cart.forEach(item => {
+        total += item.price * item.quantity;
+    });
+
+    document.getElementById("cart-total").textContent = total.toFixed(2);
 }
 
 function openCart() {
