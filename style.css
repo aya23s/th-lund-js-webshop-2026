@@ -2,13 +2,50 @@ body {
     font-family: arial,sans-serif;
     background-color: rgb(252, 240, 223);
     margin: 0;
-    padding: 20px;
+    padding: 0 20px 20px;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: linear-gradient(
+    to bottom,
+    rgb(252, 240, 223) 80%,
+    transparent 100%
+    );
+    padding: 5px 0;
+    margin-bottom: 8px;
+
 }
 
 h1 {
     text-align: center;
     font-family: Georgia, 'Times New Roman', Times, serif;
     margin-bottom: 50px;
+}
+
+#open-cart,
+#open-filters {
+    top: 50px;
+}
+
+.cart-item {
+    background-color: rgb(255, 255, 255);
+    border-radius: 10px;
+    border: 3px solid #d5d5d5;
+    padding: 10px;
+    margin-bottom: 5px;
+}
+
+.cart-item h3 {
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+
+.cart-item p {
+    font-size: 14px;
+    margin: 5px 0;
 }
 
 #products {
@@ -115,6 +152,7 @@ h1 {
     box-shadow: 5px 0 15px rgba(0, 0, 0, 0.15);
     z-index: 1000;
     overflow-y: auto;
+    overflow-x: hidden;
     transform: translateX(-100%);
     visibility: hidden;
     transition: transform 0.4s ease-in-out, visibility 0.4s;
@@ -140,7 +178,6 @@ h1 {
     border-radius: 5px;
     margin-right: 10px;
     position: absolute;
-    top: 70px;
     left: 25px;
     cursor: pointer;
 }
@@ -161,6 +198,8 @@ h1 {
 #filter-panel select {
     display: block;
     width: 100%;
+    box-sizing: border-box;
+    margin-right: 0;
     margin-bottom: 20px;
 }
 
@@ -171,7 +210,6 @@ h1 {
     border-radius: 5px;
     margin-right: 10px;
     position: absolute;
-    top: 70px;
     right: 20px;
     cursor: pointer;
 }
