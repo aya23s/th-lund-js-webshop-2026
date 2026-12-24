@@ -16,7 +16,6 @@ header {
     );
     padding: 5px 0;
     margin-bottom: 8px;
-
 }
 
 h1 {
@@ -154,12 +153,6 @@ h1 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: 20px;
-}
-
-@media (max-width: 600px) {
-    #products {
-        grid-template-columns: repeat(2, 1fr);
-    }
 }
 
 .product-card {
@@ -368,4 +361,34 @@ h1 {
     border: none;
     font-size: 28px;
     cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding-bottom: 20px;
+        margin-bottom: 0;
+        background: linear-gradient(
+        to bottom,
+        rgb(252, 240, 223) 90%,
+        transparent 100%
+        );
+    }
+
+    h1 {
+        font-size: 40px;
+        margin-bottom: 35px;
+        margin-top: 20px;
+    }
+
+    #open-cart,
+    #open-filters {
+        top: 80px;
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+
+    #products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
 }

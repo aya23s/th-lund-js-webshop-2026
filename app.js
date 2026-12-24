@@ -64,7 +64,7 @@ function displayProducts(productList) {
     });
 }
 
-// filtering catagory features:
+// filtering category features:
 function filterProducts(category) {
     let filteredProducts = [...products];
 
@@ -121,7 +121,7 @@ function displayCart() {
                 <p>Your shopping cart is empty.</p>
             </div>
         `;
-}
+    }
 
     cart.forEach(item => {
         const cartItem = document.createElement("div");
@@ -138,12 +138,13 @@ function displayCart() {
             </div>
 
             <div class="cart-controls">
-            <button class="decrease-quantity">-</button>
-            <span>${item.quantity}</span>
-            <button class="increase-quantity">+</button>
-            <button class="remove-item">Remove</button>
-        </div>
-    `;
+                <button class="decrease-quantity">-</button>
+                <span>${item.quantity}</span>
+                <button class="increase-quantity">+</button>
+                <button class="remove-item">Remove</button>
+            </div>
+        `;
+        
         const increaseButton = cartItem.querySelector(".increase-quantity");
 
         increaseButton.addEventListener("click", () => {
