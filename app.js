@@ -5,6 +5,7 @@ let cart = [];
 
 async function fetchProducts() {
     const loadingMessage = document.getElementById("loading-message");
+    const errorMessage = document.getElementById("error-message");
 
     try {
         const response = await fetch(API_URL);
@@ -21,6 +22,8 @@ async function fetchProducts() {
     } 
     catch (error) {
         console.error("Error:", error);
+        errorMessage.textContent = "Could not load products. Please try again later... :(";
+        errorMessage.hidden = false;
     }
     finally {
         loadingMessage.hidden = true;

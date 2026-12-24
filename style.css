@@ -30,7 +30,8 @@ h1 {
     top: 50px;
 }
 
-#loading-message {
+#loading-message,
+#error-message  {
     text-align: center;
     font-size: 20px;
     font-weight: bold;
