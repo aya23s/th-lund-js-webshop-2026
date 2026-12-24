@@ -1,8 +1,10 @@
+// API och variabler:
 const API_URL = "https://dummyjson.com/products";
 
 let products = [];
 let cart = [];
 
+// hämta produkter från API:
 async function fetchProducts() {
     const loadingMessage = document.getElementById("loading-message");
     const errorMessage = document.getElementById("error-message");
@@ -30,6 +32,7 @@ async function fetchProducts() {
     }
 }
 
+// visa produkterna:
 function displayProducts(productList) {
     const productsContainer = document.getElementById("products");
 
@@ -38,7 +41,7 @@ function displayProducts(productList) {
     productList.forEach(product => {
         const productCard = document.createElement("div");
 
-        // viktigt för att css för product-card she fungera.
+        // viktigt för att css för product-card ska fungera.
         productCard.classList.add("product-card");
 
         productCard.innerHTML = `
@@ -55,13 +58,13 @@ function displayProducts(productList) {
 
         addButton.addEventListener("click", () => {
             addToCart(product);
-    });
+        });
 
         productsContainer.appendChild(productCard);
     });
 }
 
-// catagory features:
+// filtering catagory features:
 function filterProducts(category) {
     let filteredProducts = [...products];
 
@@ -86,6 +89,7 @@ function filterProducts(category) {
     displayProducts(filteredProducts);
 }
 
+// shopping cart funktioner:
 function addToCart(product) {
     const existingProduct = cart.find(item => item.id === product.id);
 
@@ -200,6 +204,7 @@ function removeFromCart(id) {
     displayCart();
 }
 
+// räkna ut totalpriset:
 function calculateTotal() {
     let total = 0;
 
@@ -210,6 +215,7 @@ function calculateTotal() {
     document.getElementById("cart-total").textContent = total.toFixed(2);
 }
 
+// öppna och stänga cart och filter:
 function openCart() {
     displayCart();
     cartPanel.classList.add("open");
@@ -227,6 +233,7 @@ function closeFilters() {
     filterPanel.classList.remove("open");
 }
 
+// hämta elementen från HTML:
 const categoryFilter = document.getElementById("category-filter");
 const sortFilter = document.getElementById("sort-filter");
 
@@ -242,6 +249,7 @@ const filterPanel = document.getElementById("filter-panel");
 const openFiltersButton = document.getElementById("open-filters");
 const closeFiltersButton = document.getElementById("close-filters");
 
+// event listeners:
 categoryFilter.addEventListener("change", () => {
     filterProducts(categoryFilter.value);
 });
@@ -257,4 +265,5 @@ orderButton.addEventListener("click", placeOrder);
 openFiltersButton.addEventListener("click", openFilters);
 closeFiltersButton.addEventListener("click", closeFilters);
 
+// hämta produkterna när sidan laddas:
 fetchProducts();
