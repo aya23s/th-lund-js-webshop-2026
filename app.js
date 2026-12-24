@@ -39,7 +39,7 @@ function displayProducts(productList) {
     productsContainer.innerHTML = "";
 
     productList.forEach(product => {
-        const productCard = document.createElement("div");
+        const productCard = document.createElement("article");
 
         // viktigt för att css för product-card ska fungera.
         productCard.classList.add("product-card");
